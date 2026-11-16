@@ -43,7 +43,7 @@ const Register = () => {
     <div className="flex justify-center">
       <div className="w-full max-w-md">
 
-        <h3 className="text-white text-center text-2xl font-bold mb-6">
+        <h3 className="text-black text-center text-2xl font-bold mb-6">
           Create an Account
         </h3>
 

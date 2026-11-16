@@ -1,9 +1,20 @@
-import React from 'react'
+import { useContext } from 'react'
 import logo from '../assets/images/logo.png'
 import Button from './Button'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { AuthContext } from '../AuthProvider'
 
 const Header = () => {
+    const { isLoggedIn, setIsLoggedIn } = useContext(AuthContext)
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        localStorage.removeItem('access_token')
+        localStorage.removeItem('refresh_token')
+        setIsLoggedIn(false)
+        console.log("Logout Successful.");
+        navigate('/login')
+    }
   return (
     <>
         <nav className="bg-white border-slate-800 pt-2">
@@ -18,13 +29,18 @@ const Header = () => {
                 </Link>
 
                 <div className="flex items-center gap-3">
-                    <Button url="/login" text="Login" class="login-button login-button:hover" />
-
-                    <Button url="/register" text="Register" class="px-4 py-2 text-white rounded-lg
-                                   bg-green-600
-                                   hover:bg-green-700
-                                   transition"
-                    />
+                    {isLoggedIn ? (
+                        <>
+                            <Button text="Logout" class="login-button login-button:hover" onClick={handleLogout}/>
+                        </>
+                    ) : (
+                        <>
+                            <Button url="/login" text="Login" class="login-button login-button:hover" />
+                            <Button url="/register" text="Register" 
+                                class="px-4 py-2 text-white rounded-lg
+                                bg-green-600 hover:bg-green-700 transition"/>
+                        </>
+                    )}
                 </div>
 
             </div>
