@@ -4,6 +4,7 @@ import Button from './Button'
 const Main = () => {
   return (
     <>
+   
       <div className="h-[calc(100vh-12rem)] flex items-center justify-center px-4 overflow-hidden">
         <div className="w-full max-w-5xl">
             <div className="p-8 md:p-12 text-center bg-slate-900 rounded-2xl border border-slate-800 shadow-lg">
