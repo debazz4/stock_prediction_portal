@@ -24,8 +24,7 @@ const Main = () => {
                     way to explore market information.
                 </p>
                 <br />
-                <Button text="Login" class="login-button login-button:hover"/>
-
+                <Button text="Explore Now" className="login-button login-button:hover" url="/dashboard" />
             </div>
         </div>
       </div>

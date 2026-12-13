@@ -5,7 +5,7 @@ const Button = (props) => {
   if (props.onClick) {
     return (
       <>
-        <button className={props.class} onClick={props.onClick}>
+        <button className={props.className} onClick={props.onClick}>
             {props.text}
         </button>
       </>
@@ -14,7 +14,7 @@ const Button = (props) => {
 
   return (
     <>
-        <Link to={props.url} className={props.class}>
+        <Link to={props.url} className={props.className}>
             {props.text}
         </Link>
     </>

@@ -31,13 +31,13 @@ const Header = () => {
                 <div className="flex items-center gap-3">
                     {isLoggedIn ? (
                         <>
-                            <Button text="Logout" class="login-button login-button:hover" onClick={handleLogout}/>
+                            <Button text="Logout" className="login-button login-button:hover" onClick={handleLogout}/>
                         </>
                     ) : (
                         <>
-                            <Button url="/login" text="Login" class="login-button login-button:hover" />
+                            <Button url="/login" text="Login" className="login-button login-button:hover" />
                             <Button url="/register" text="Register" 
-                                class="px-4 py-2 text-white rounded-lg
+                                className="px-4 py-2 text-white rounded-lg
                                 bg-green-600 hover:bg-green-700 transition"/>
                         </>
                     )}
