@@ -4,6 +4,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faSpinner } from '@fortawesome/free-solid-svg-icons'
 import { useNavigate } from 'react-router-dom'
 import { AuthContext } from '../AuthProvider'
+import Header from './Header'
+import Footer from './Footer'
 
 const Login = () => {
   const [username, setUsername] = useState('')
@@ -11,7 +13,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const [error, setError] = useState('')
-  const {isLoggedIn, setIsLoggedIn} = useContext(AuthContext)
+  const {isLoggedIn, setIsLoggedIn, fetchCurrentUser } = useContext(AuthContext)
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -24,9 +26,17 @@ const Login = () => {
       const response = await axios.post("http://127.0.0.1:8000/api/v1/token/", userData)
       localStorage.setItem('access_token', response.data.access)
       localStorage.setItem('refresh_token', response.data.refresh)
+
       console.log("Login Successful.")
+
       setIsLoggedIn(true)
-      navigate('/dashboard')
+
+      const userFetched = await fetchCurrentUser()
+      if (userFetched) {
+        navigate('/dashboard')
+      } else {
+        console.error('Unable to load user information.')
+      }
     }catch(error){
       setError('Invalid username or password.')
       console.error(
@@ -39,6 +49,7 @@ const Login = () => {
   return (
          
   <>
+    <Header />
     <div className="w-full max-w-7xl mx-auto px-4 py-10">
       <div className="flex justify-center">
         <div className="w-full max-w-md">
@@ -85,6 +96,7 @@ const Login = () => {
         </div>
       </div>
     </div>
+    <Footer />
   </>
   )
 }

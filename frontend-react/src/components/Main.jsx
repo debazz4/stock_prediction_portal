@@ -1,9 +1,13 @@
 import React from 'react'
 import Button from './Button'
+import Header from './Header'
+import Footer from './Footer'
 
 const Main = () => {
   return (
     <>
+
+    <Header />
    
       <div className="h-[calc(100vh-12rem)] flex items-center justify-center px-4 overflow-hidden">
         <div className="w-full max-w-5xl">
@@ -28,6 +32,7 @@ const Main = () => {
             </div>
         </div>
       </div>
+    <Footer />
     </>
   )
 }
