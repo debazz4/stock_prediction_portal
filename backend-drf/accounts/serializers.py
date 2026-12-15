@@ -24,3 +24,20 @@ class UserSerializer(serializers.ModelSerializer):
         )
         # user = User.objects.create_user(**validated_data)
         return user
+
+
+class LoginUserSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = User
+        fields = [
+            'id',
+            'username',
+            'email',
+            'display_name',
+            'account_type',
+            'is_email_verified',
+            'created_at',
+        ]
+
+        read_only_fields = fields

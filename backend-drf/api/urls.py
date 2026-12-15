@@ -10,6 +10,7 @@ urlpatterns = [
     path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
+    path('auth/me/', LoginUserView.as_view(), name='current-user'),
     path('protected_view/', ProtectedView.as_view()),
 ]
 
