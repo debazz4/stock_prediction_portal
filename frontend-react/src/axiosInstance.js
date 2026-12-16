@@ -1,53 +1,54 @@
 import axios from "axios";
 
-const baseURL = import.meta.env.VITE_BACKEND_BASE_API 
+const baseURL = import.meta.env.VITE_BACKEND_BASE_API;
+
 const axiosInstance = axios.create({
-    baseURL: baseURL,
-    headers: {
-        'Content-Type': 'application/json',
+    baseURL,
+    headers: { "Content-Type": "application/json" },
+});
+
+axiosInstance.interceptors.request.use((config) => {
+    const accessToken = localStorage.getItem("access_token");
+    if (accessToken) {
+        config.headers.Authorization = `Bearer ${accessToken}`;
     }
-})
+    return config;
+});
 
-// Request Interceptor to add Authorization header
+function logout() {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("refresh_token");
+    window.location.replace("/login");
+}
 
-axiosInstance.interceptors.request.use(
-    function (config) {
-        const accessToken = localStorage.getItem("access_token");
-        if (accessToken) {
-            config.headers['Authorization'] = `Bearer ${accessToken}`;
-        }
-        return config;
-    }, 
-    function (error) {
-        return Promise.reject(error);
-    }
-);
+let refreshing = null; // shared by requests that fail together
 
-// Response Interceptor to handle 401 errors and refresh token logic
 axiosInstance.interceptors.response.use(
-    function (response) {
-        return response;
-    },
-
-    // Handle failed responses
-    async function(error) {
+    (response) => response,
+    async (error) => {
         const originalRequest = error.config;
-        if (error.response.status === 401 && !originalRequest._retry) {
-            originalRequest._retry = true;
-            const refreshToken = localStorage.getItem("refresh_token");
-            try{
-                const response = await axiosInstance.post("/token/refresh/", { refresh: refreshToken })
-                const newAccessToken = response.data.access;
-                localStorage.setItem("access_token", newAccessToken);
-                originalRequest.headers['Authorization'] = `Bearer ${newAccessToken}`;
-                return axiosInstance(originalRequest);
-            } catch (err) {
-                localStorage.removeItem("access_token");
-                localStorage.removeItem("refresh_token");
-            }
+        const refreshToken = localStorage.getItem("refresh_token");
+
+        // no refresh token (e.g. a wrong password at login): just return the error
+        if (error.response?.status !== 401 || originalRequest._retry || !refreshToken) {
+            return Promise.reject(error);
         }
-        return Promise.reject(error);
+        originalRequest._retry = true;
+
+        // plain axios, so this call skips the interceptors
+        refreshing ??= axios
+            .post(`${baseURL.replace(/\/$/, "")}/token/refresh/`, { refresh: refreshToken })
+            .finally(() => { refreshing = null; });
+
+        try {
+            const { data } = await refreshing;
+            localStorage.setItem("access_token", data.access);
+        } catch (err) {
+            if (err.response?.status === 401) logout();
+            return Promise.reject(err);
+        }
+        return axiosInstance(originalRequest); // request interceptor adds the new token
     }
 );
 
-export default axiosInstance
+export default axiosInstance;
